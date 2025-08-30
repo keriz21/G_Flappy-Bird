@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://b5p7t4pww3tbk"]
+
+[ext_resource type="Texture2D" uid="uid://dyk336ndvvdx6" path="res://sprites/button_square_depth_flat_yellow.png" id="1_n4tde"]
+[ext_resource type="Texture2D" uid="uid://cpfvtc7mt3g2i" path="res://sprites/icon_play_light.png" id="2_vxja4"]
+
+[node name="Button" type="Button"]
+offset_right = 96.0
+offset_bottom = 40.0
+flat = true
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_right = 96.0
+offset_bottom = 40.0
+texture = ExtResource("1_n4tde")
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 12
+
+[node name="TextureRect" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 8.0
+offset_right = 56.0
+offset_bottom = 26.0
+texture = ExtResource("2_vxja4")

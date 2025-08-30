@@ -1,0 +1,87 @@
+[gd_scene load_steps=8 format=3 uid="uid://csivrir44yhcq"]
+
+[ext_resource type="Texture2D" uid="uid://ccu1jn22cbkfc" path="res://sprites/pipe-green.png" id="1_2hqyd"]
+[ext_resource type="Script" uid="uid://c1ansnxk1mafe" path="res://Object/obstacle.gd" id="1_8ribb"]
+[ext_resource type="Texture2D" uid="uid://d240qbve672v2" path="res://sprites/pipe-red.png" id="3_gvk2f"]
+[ext_resource type="AudioStream" uid="uid://8p2rlhx1gun0" path="res://audio/point.ogg" id="4_tw6w1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tw6w1"]
+size = Vector2(24, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gvk2f"]
+size = Vector2(48, 320)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tw6w1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_2hqyd")
+}],
+"loop": true,
+"name": &"Hijau",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_gvk2f")
+}],
+"loop": true,
+"name": &"Merah",
+"speed": 5.0
+}]
+
+[node name="Obstacle" type="Node2D"]
+script = ExtResource("1_8ribb")
+speed = -50
+
+[node name="D_Scoring" type="Area2D" parent="."]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="D_Scoring"]
+position = Vector2(-12, 0)
+shape = SubResource("RectangleShape2D_tw6w1")
+
+[node name="Pipa bawah" type="Area2D" parent="."]
+position = Vector2(0, 16)
+collision_layer = 4
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pipa bawah"]
+position = Vector2(0, 192)
+shape = SubResource("RectangleShape2D_gvk2f")
+
+[node name="Pipa_bawah" type="AnimatedSprite2D" parent="Pipa bawah"]
+position = Vector2(-26, 32)
+sprite_frames = SubResource("SpriteFrames_tw6w1")
+animation = &"Hijau"
+centered = false
+
+[node name="Pipa Atas" type="Area2D" parent="."]
+position = Vector2(0, -16)
+rotation = 3.14159
+collision_layer = 4
+metadata/_edit_group_ = true
+
+[node name="Pipa_atas" type="AnimatedSprite2D" parent="Pipa Atas"]
+position = Vector2(-26, 32)
+sprite_frames = SubResource("SpriteFrames_tw6w1")
+animation = &"Hijau"
+centered = false
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pipa Atas"]
+position = Vector2(1.67852e-05, 192)
+shape = SubResource("RectangleShape2D_gvk2f")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(-9.53674e-07, 1.90735e-06)
+scale = Vector2(2.4, 3.2)
+
+[node name="point" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_tw6w1")
+
+[connection signal="body_exited" from="D_Scoring" to="." method="_on_d_scoring_body_exited"]
+[connection signal="body_entered" from="Pipa bawah" to="." method="_on_pipa_bawah_body_entered"]
+[connection signal="body_entered" from="Pipa Atas" to="." method="_on_pipa_atas_body_entered"]
+[connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
